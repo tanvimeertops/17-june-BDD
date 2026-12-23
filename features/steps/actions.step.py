@@ -49,3 +49,20 @@ def step_select_dropdown(context):
 def step_verify_option(context):
     drop_down=context.page.locator("#dropdown").select_option("1")
     assert "1" in drop_down
+
+@given('I navigate to the autocomplete page')
+def steps_navigate_to_autocomplete(context):
+    context.page.goto('https://practice.expandtesting.com/autocomplete')
+
+@when('I type country name')
+def steps_enter_country(context):
+    context.page.locator('#country').fill("India")
+
+@when('I select India from suggestion')
+def steps_select_india(context):
+    context.page.get_by_text('India').first.click()
+
+
+@then('India should be selected')
+def step_india_selected(context):
+    context.page.locator('#country').input_value()=="India"

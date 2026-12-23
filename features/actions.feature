@@ -15,3 +15,9 @@ Scenario: Select value from dropdown
     Given I navigate to the dropdown page
     When I select option from dropdown
     Then option should be selected
+
+Scenario: Select country from autocomplete
+    Given I navigate to the autocomplete page
+    When I type country name
+    And I select India from suggestion
+    Then India should be selected
